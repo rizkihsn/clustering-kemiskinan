@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Clustering Tingkat Kemiskinan - Dashboard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <i class="fas fa-chart-line"></i> Clustering Kemiskinan
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="/" class="nav-link active">Analisis</a></li>
+            <li><a href="/about" class="nav-link">Tentang</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <h1><i class="fas fa-map-location-dot" style="color: var(--accent-gold);"></i> Analisis Clustering Tingkat Kemiskinan di Indonesia</h1>
+            <p>Menggunakan Algoritma K-Means untuk pengelompokan wilayah berdasarkan karakteristik kemiskinan</p>
+        </header>
+
+        <!-- Left Sidebar (Controls) -->
+        <aside class="sidebar">
+            <!-- Clustering Settings Panel -->
+            <div class="panel">
+                <h3 class="panel-title">
+                    <i class="fas fa-sliders-h"></i> Pengaturan Clustering
+                </h3>
+                <div class="form-group">
+                    <label class="form-label" for="k-input">Jumlah Cluster (K)</label>
+                    <input type="number" id="k-input" class="form-control" value="3" min="2" max="10">
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">
+                        <i class="fas fa-info-circle"></i> Pilih antara 2-10 cluster
+                    </div>
+                </div>
+                <button id="analyze-btn" class="btn-gold">
+                    <i class="fas fa-play"></i> Jalankan Analisis
+                </button>
+                <a id="optimal-btn" class="link-text">
+                    <i class="fas fa-wand-magic-sparkles"></i> Cari K Optimal
+                </a>
+            </div>
+
+            <!-- Upload Dataset Panel -->
+            <div class="panel">
+                <h3 class="panel-title">
+                    <i class="fas fa-upload"></i> Upload Dataset
+                </h3>
+                <div class="file-upload-wrapper" onclick="document.getElementById('file-input').click()">
+                    <i class="fas fa-cloud-arrow-up"></i>
+                    <div class="file-upload-info">
+                        <strong>Klik untuk memilih file</strong> atau drag & drop<br>
+                        Format: .CSV (Maks. 16MB)
+                    </div>
+                    <div id="filename-display" class="filename-display d-none"></div>
+                    <input type="file" id="file-input" class="d-none" accept=".csv">
+                </div>
+                <button id="upload-btn" class="btn-gold" style="margin-top: 16px;">
+                    <i class="fas fa-check"></i> Upload
+                </button>
+                <button id="reset-btn" class="link-text d-none" style="width: 100%; background: none; border: none;">
+                    <i class="fas fa-undo"></i> Gunakan Data Bawaan
+                </button>
+            </div>
+
+            <!-- Dataset Status Widget -->
+            <div class="panel" id="info-box">
+                <h3 class="panel-title">
+                    <i class="fas fa-database"></i> Status Dataset
+                </h3>
+                <div style="margin-bottom: 16px;">
+                    <span id="dataset-status" class="badge badge-gold">Bawaan</span>
+                </div>
+                <div style="font-size: 0.9rem; line-height: 2;">
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Total Data:</span>
+                        <strong id="wilayah-count">-</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Kategori:</span>
+                        <strong id="provinsi-count">-</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Fitur:</span>
+                        <strong id="fitur-count">-</strong>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content (Map & Widgets) -->
+        <main class="main-content">
+            <!-- Loading Indicator -->
+            <div id="loading" class="panel d-none">
+                <div class="spinner-wrapper">
+                    <div class="spinner-border"></div>
+                    <p style="margin-top: 20px; color: var(--accent-gold); font-weight: 600;">Sedang memproses data wilayah...</p>
+                </div>
+            </div>
+
+            <div id="results" class="d-none">
+                <div class="visualization-layout">
+                    <!-- Main Map Panel -->
+                    <div class="panel map-panel">
+                        <h3 class="panel-title">
+                            <i class="fas fa-map-marked-alt"></i> Visualisasi Hasil Clustering
+                        </h3>
+                        <div class="map-placeholder">
+                            <img id="clustering-plot" src="" alt="Clustering Visualisasi" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                    </div>
+
+                    <!-- Right Widgets Side -->
+                    <div class="widgets-sidebar">
+                        <!-- Poverty Indicators (Radar) -->
+                        <div class="widget">
+                            <h4 class="widget-title">Poverty Indicators</h4>
+                            <div class="chart-placeholder">
+                                <canvas id="radar-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Cluster Size (Bar Chart) -->
+                        <div class="widget">
+                            <h4 class="widget-title">Cluster Size</h4>
+                            <div class="chart-placeholder" style="height: 150px;">
+                                <img id="distribution-plot" src="" alt="Distribution Plot" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+
+                        <!-- Cluster Metrics -->
+                        <div class="widget">
+                            <h4 class="widget-title">Clustering Metrics</h4>
+                            <div style="font-size: 0.9rem;">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Silhouette:</span>
+                                    <strong id="sil-score" style="color: var(--accent-gold); font-size: 1.1rem;">-</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">K Value:</span>
+                                    <strong id="k-value" style="color: var(--accent-gold); font-size: 1.1rem;">-</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Characteristics Section -->
+                <div class="panel" style="margin-top: 12px;">
+                    <h3 class="panel-title">
+                        <i class="fas fa-list-check"></i> Karakteristik Cluster
+                    </h3>
+                    <div id="characteristics-container" class="row" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                        <!-- Characteristics items will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Table Detail Results -->
+                <div class="panel table-panel">
+                    <h3 class="panel-title">
+                        <i class="fas fa-table"></i> Detail Hasil Clustering
+                    </h3>
+                    <div class="table-container">
+                        <table id="results-table">
+                            <thead>
+                                <tr>
+                                    <th id="th-col1">Wilayah</th>
+                                    <th id="th-col2">Kategori</th>
+                                    <th id="th-col3">Cluster</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Data rows will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Optimal K Results Panel -->
+            <div id="optimal-results" class="d-none">
+                <div class="panel">
+                    <h3 class="panel-title">
+                        <i class="fas fa-crown" style="color: #ffd700;"></i> Rekomendasi K Terbaik: <span id="optimal-k-value" style="color: var(--accent-gold); font-size: 1.8rem; margin-left: 10px;">-</span>
+                    </h3>
+                    <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px;">
+                        <div class="widget">
+                            <h4 class="widget-title">Elbow Method</h4>
+                            <div class="chart-placeholder" style="height: 300px;">
+                                <img id="elbow-plot" src="" alt="Elbow Plot" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <h4 class="widget-title">Silhouette Method</h4>
+                            <div class="chart-placeholder" style="height: 300px;">
+                                <img id="silhouette-plot" src="" alt="Silhouette Plot" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

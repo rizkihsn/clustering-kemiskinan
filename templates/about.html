@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang - Analisis Clustering Kemiskinan</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <i class="fas fa-chart-line"></i> Clustering Kemiskinan
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="/" class="nav-link">Analisis</a></li>
+            <li><a href="/about" class="nav-link active">Tentang</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding: 40px 20px;">
+        <div class="dashboard-container" style="display: block; max-width: 1000px; margin: 0 auto;">
+            <!-- Header -->
+            <div style="margin-bottom: 48px; text-align: center;">
+                <h1 style="font-size: 2.8rem; font-weight: 800; color: var(--text-primary); margin-bottom: 16px;">
+                    <i class="fas fa-circle-info" style="color: var(--accent-gold);"></i> Tentang Aplikasi Ini
+                </h1>
+                <p style="color: var(--text-muted); font-size: 1.2rem;">Sistem Analisis Pengelompokan Wilayah
+                    Berdasarkan Indikator Kemiskinan</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 32px;">
+                <!-- Tentang Aplikasi -->
+                <div class="glass-card">
+                    <div class="card-header bg-gradient-primary">
+                        <h5 style="margin: 0; color: #fff;"><i class="fas fa-info-circle"></i> Deskripsi Proyek</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            Aplikasi ini merupakan implementasi berbasis web untuk analisis clustering tingkat
+                            kemiskinan di Indonesia menggunakan algoritma <strong>K-Means</strong>.
+                        </p>
+                        <p>
+                            Tujuan utama dari sistem ini adalah untuk membantu dalam mengidentifikasi pola kemiskinan di
+                            tingkat Kabupaten/Kota, sehingga kebijakan penanggulangan kemiskinan dapat lebih tepat
+                            sasaran berdasarkan karakteristik wilayah masing-masing.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 32px;">
+                    <!-- Algoritma K-Means -->
+                    <div class="glass-card">
+                        <div class="card-header bg-gradient-success">
+                            <h5 style="margin: 0; color: #fff;"><i class="fas fa-brain"></i> Algoritma K-Means</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                <strong>K-Means</strong> adalah algoritma clustering <em>unsupervised learning</em> yang
+                                mengelompokkan data ke dalam sejumlah K kelompok berdasarkan kemiripan fitur.
+                            </p>
+                            <h6 style="color: var(--accent-gold); margin: 20px 0 10px 0; font-weight: 700;">PROSES
+                                ANALISIS:</h6>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle"
+                                        style="color: var(--accent-gold); margin-right: 10px;"></i> Inisialisasi pusat
+                                    cluster (centroid).</li>
+                                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle"
+                                        style="color: var(--accent-gold); margin-right: 10px;"></i> Alokasi wilayah ke
+                                    cluster terdekat (Euclidean Distance).</li>
+                                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle"
+                                        style="color: var(--accent-gold); margin-right: 10px;"></i> Rekalkulasi posisi
+                                    centroid berdasarkan rata-rata cluster.</li>
+                                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle"
+                                        style="color: var(--accent-gold); margin-right: 10px;"></i> Iterasi hingga
+                                    konvergensi tercapai.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Fitur yang Digunakan -->
+                    <div class="glass-card">
+                        <div class="card-header bg-gradient-info">
+                            <h5 style="margin: 0; color: #fff;"><i class="fas fa-list"></i> Indikator Analisis</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Sistem melakukan analisis mendalam terhadap 9 fitur sosial-ekonomi:</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem;">
+                                <div>1. Persentase Penduduk Miskin</div>
+                                <div>2. Rata-rata Lama Sekolah</div>
+                                <div>3. Pengeluaran per Kapita</div>
+                                <div>4. Indeks Pembangunan Manusia</div>
+                                <div>5. Umur Harapan Hidup</div>
+                                <div>6. Akses Sanitasi Layak</div>
+                                <div>7. Akses Air Minum Layak</div>
+                                <div>8. Tingkat Pengangguran</div>
+                                <div>9. Partisipasi Angkatan Kerja</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metode Penentuan K Optimal -->
+                <div class="glass-card">
+                    <div class="card-header bg-gradient-warning">
+                        <h5 style="margin: 0; color: #fff;"><i class="fas fa-magnifying-glass-chart"></i> Optimasi
+                            Cluster</h5>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                            <div>
+                                <h6 style="color: var(--text-primary); font-weight: 700;">ELBOW METHOD</h6>
+                                <p style="font-size: 0.9rem;">Menentukan jumlah cluster optimal dengan mencari "siku"
+                                    pada kurva inersia, di mana penambahan cluster tidak lagi memberikan penurunan
+                                    variansi yang signifikan.</p>
+                            </div>
+                            <div>
+                                <h6 style="color: var(--text-primary); font-weight: 700;">SILHOUETTE SCORE</h6>
+                                <p style="font-size: 0.9rem;">Validasi kualitas cluster dengan mengukur seberapa dekat
+                                    sebuah data dengan clusternya sendiri dibandingkan dengan cluster lainnya.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Info -->
+                <div
+                    style="background: rgba(197, 160, 89, 0.05); border: 1px solid var(--border-active); border-radius: 16px; padding: 24px; text-align: center;">
+                    <p style="margin: 0; color: var(--text-muted);">
+                        <i class="fas fa-graduation-cap" style="color: var(--accent-gold); margin-right: 8px;"></i>
+                        Proyek Analisis Kecerdasan Buatan | Sumber Data: Kaggle<br>
+                        <strong>Analisis Clustering Tingkat Kemiskinan di Indonesia</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="padding: 32px 0; margin-top: 60px;">
+        <div style="text-align: center;">
+            <p style="margin: 0; font-size: 0.9rem;">
+                <i class="fas fa-chart-pie" style="color: var(--accent-gold);"></i> Clustering Kemiskinan &copy; <span
+                    id="year">2024</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
